@@ -1,6 +1,6 @@
 /* =========================================================
    Louckmane SAWADOGO — Portfolio
-   Interactions : navigation, langue FR/EN, animations au scroll, formulaire
+   Interactions : navigation, langue EN/FR/TR, animations au scroll, formulaire
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -37,12 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Bascule de langue FR / EN / TR ---------- */
-  const LANGS = ['fr', 'en', 'tr'];
+  const LANGS = ['en', 'fr', 'tr'];
+  // Nouvelle clé : l'ancienne enregistrait 'fr' même sans choix du visiteur
+  const LANG_KEY = 'ls-academic-lang';
   const langButtons = document.querySelectorAll('.lang-btn');
   const html = document.documentElement;
 
   function applyLang(lang) {
-    if (!LANGS.includes(lang)) lang = 'fr';
+    if (!LANGS.includes(lang)) lang = 'en';
 
     html.setAttribute('lang', lang);
     html.setAttribute('data-lang', lang);
@@ -56,16 +58,17 @@ document.addEventListener('DOMContentLoaded', () => {
     langButtons.forEach(btn => {
       btn.classList.toggle('active', btn.dataset.setLang === lang);
     });
-
-    localStorage.setItem('ls-portfolio-lang', lang);
   }
 
   langButtons.forEach(btn => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.setLang));
+    btn.addEventListener('click', () => {
+      applyLang(btn.dataset.setLang);
+      localStorage.setItem(LANG_KEY, btn.dataset.setLang);
+    });
   });
 
-  const savedLang = localStorage.getItem('ls-portfolio-lang');
-  applyLang(LANGS.includes(savedLang) ? savedLang : 'fr');
+  const savedLang = localStorage.getItem(LANG_KEY);
+  applyLang(savedLang);
 
   /* ---------- Animation au scroll (fade-in) ---------- */
   const revealItems = document.querySelectorAll('.reveal');

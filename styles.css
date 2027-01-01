@@ -171,7 +171,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter
 /* ---------- About ---------- */
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
 .about-photo{position:relative}
-.about-photo img{border-radius:24px;box-shadow:var(--shadow);position:relative;z-index:1;aspect-ratio:4/5;object-fit:cover}
+.about-photo img{width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow);position:relative;z-index:1;aspect-ratio:4/5;object-fit:cover}
 .about-photo-frame{
   position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:24px;z-index:0;
 }
@@ -211,6 +211,12 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter
 .thesis-title{font-size:.92rem;font-style:italic;color:var(--ink);line-height:1.5;margin-bottom:6px}
 .thesis-meta{font-size:.85rem;color:var(--ink-soft);margin-bottom:0}
 
+.thesis-feature{
+  margin-top:28px;background:var(--white);border:1px solid var(--border);
+  border-left:4px solid var(--green-700);border-radius:var(--radius);padding:28px 32px;
+}
+.thesis-feature .thesis-title{font-size:1.1rem}
+
 /* ---------- Experience cards ---------- */
 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .exp-card{
@@ -228,6 +234,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter
 .exp-card li{position:relative;padding-left:18px;font-size:.92rem;color:var(--ink-soft)}
 .exp-card li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 
+.research-text{margin-top:12px;font-size:.92rem;color:var(--ink-soft)}
+
 /* ---------- Projects ---------- */
 .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
 .project-card{
@@ -235,6 +243,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter
   padding:36px;transition:transform var(--transition),box-shadow var(--transition);
 }
 .project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.project-card-compact{align-self:start}
+.project-card-compact p:last-child{margin-bottom:0}
 .project-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .project-logo{
   width:56px;height:56px;border-radius:14px;flex:none;
